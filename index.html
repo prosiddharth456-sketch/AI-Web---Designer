@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create responsive, professional websites with SiteCraft AI.">
+  <title>SiteCraft AI — Professional Website Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">✦</div>
+        <div>
+          <span class="brand-name">SiteCraft AI</span>
+          <span class="brand-tag">No-Code Website Designer</span>
+        </div>
+      </div>
+
+      <div class="device-switcher" role="group" aria-label="Preview screen size">
+        <button type="button" class="device-btn active" data-device="desktop" title="Desktop view">
+          <span>🖥</span> Desktop
+        </button>
+        <button type="button" class="device-btn" data-device="tablet" title="Tablet view">
+          <span>📱</span> Tablet
+        </button>
+        <button type="button" class="device-btn" data-device="mobile" title="Mobile view">
+          <span>📲</span> Mobile
+        </button>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="btn-undo" class="btn btn-ghost" title="Undo (Ctrl+Z)" disabled>↶</button>
+        <button type="button" id="btn-redo" class="btn btn-ghost" title="Redo (Ctrl+Y)" disabled>↷</button>
+        <button type="button" id="btn-pro-tools" class="btn btn-secondary">⚙ Pro Tools</button>
+        <button type="button" id="btn-view-code" class="btn btn-secondary">
+          &lt;/&gt; View Code
+        </button>
+        <button type="button" id="btn-download" class="btn btn-primary">
+          ⬇ Download Website
+        </button>
+      </div>
+    </header>
+
+    <!-- AI Prompt Bar -->
+    <section class="prompt-bar" aria-label="AI Website Generator">
+      <form id="ai-prompt-form" class="prompt-form">
+        <label for="ai-prompt-input" class="sr-only">Describe the website you want to build</label>
+        <div class="prompt-input-wrap">
+          <span class="prompt-sparkle" aria-hidden="true">✨</span>
+          <input
+            id="ai-prompt-input"
+            type="text"
+            placeholder="Describe your dream website in plain English (e.g. 'A cozy coffee shop in Seattle with warm brown colors' or 'A modern fitness coach portfolio')..."
+            autocomplete="off">
+          <button type="submit" id="btn-generate" class="btn btn-ai">
+            Design with AI
+          </button>
+        </div>
+      </form>
+
+      <div class="quick-ideas">
+        <span class="quick-label">Try an idea:</span>
+        <button type="button" class="chip" data-prompt="A cozy artisan coffee shop called Roast &amp; Bloom with warm earthy tones, menu highlights, and customer reviews">☕ Coffee Shop</button>
+        <button type="button" class="chip" data-prompt="A clean personal portfolio for a freelance photographer named Maya Lin with minimalist style and contact form">📷 Portfolio</button>
+        <button type="button" class="chip" data-prompt="A modern SaaS productivity app called FocusFlow with vibrant indigo theme, features, and pricing plans">🚀 Tech Startup</button>
+        <button type="button" class="chip" data-prompt="A friendly neighborhood bakery called Sweet Crumb with pastel colors, daily treats, and location info">🥐 Bakery</button>
+        <button type="button" class="chip" data-prompt="A high-energy personal fitness coach studio called PeakPulse with dark neon theme and coaching packages">💪 Fitness Studio</button>
+      </div>
+    </section>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Left Customizer Sidebar -->
+      <aside class="sidebar" aria-label="Customize your website">
+        <div class="sidebar-tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="style" role="tab" aria-selected="true">🎨 Style</button>
+          <button type="button" class="tab-btn" data-tab="content" role="tab" aria-selected="false">✏ Text</button>
+          <button type="button" class="tab-btn" data-tab="sections" role="tab" aria-selected="false">🧩 Sections</button>
+        </div>
+
+        <div class="sidebar-body">
+          <!-- STYLE TAB -->
+          <div id="tab-style" class="tab-panel active">
+            <div class="control-group">
+              <span class="control-label">Mood &amp; Theme Preset</span>
+              <div class="preset-grid" id="theme-presets">
+                <button type="button" class="preset-card" data-preset="modern">
+                  <span class="swatch-pair"><i class="swatch-modern-primary"></i><i class="swatch-modern-secondary"></i></span>
+                  Modern Clean
+                </button>
+                <button type="button" class="preset-card" data-preset="warm">
+                  <span class="swatch-pair"><i class="swatch-warm-primary"></i><i class="swatch-warm-secondary"></i></span>
+                  Warm &amp; Cozy
+                </button>
+                <button type="button" class="preset-card" data-preset="dark">
+                  <span class="swatch-pair"><i class="swatch-dark-primary"></i><i class="swatch-dark-secondary"></i></span>
+                  Dark Tech
+                </button>
+                <button type="button" class="preset-card" data-preset="pastel">
+                  <span class="swatch-pair"><i class="swatch-pastel-primary"></i><i class="swatch-pastel-secondary"></i></span>
+                  Soft Pastel
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Custom Colors</span>
+              <div class="color-row">
+                <label class="color-item">
+                  <span>Brand</span>
+                  <input type="color" id="color-primary" value="#4f46e5">
+                </label>
+                <label class="color-item">
+                  <span>Background</span>
+                  <input type="color" id="color-bg" value="#ffffff">
+                </label>
+                <label class="color-item">
+                  <span>Text</span>
+                  <input type="color" id="color-text" value="#0f172a">
+                </label>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label for="select-font" class="control-label">Font Style</label>
+              <select id="select-font" class="control-select">
+                <option value="clean">Clean &amp; Modern (Inter)</option>
+                <option value="editorial">Classic Editorial (Georgia Serif)</option>
+                <option value="geometric">Bold Geometric (Poppins)</option>
+                <option value="friendly">Warm &amp; Rounded (Nunito)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label for="select-radius" class="control-label">Button &amp; Card Corners</label>
+              <select id="select-radius" class="control-select">
+                <option value="sharp">Sharp &amp; Crisp</option>
+                <option value="rounded" selected>Softly Rounded</option>
+                <option value="pill">Extra Pill / Playful</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Top Banner Layout</span>
+              <div class="segmented">
+                <button type="button" class="seg-btn active" data-hero-layout="centered">Centered</button>
+                <button type="button" class="seg-btn" data-hero-layout="split">Side-by-Side</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CONTENT TAB -->
+          <div id="tab-content" class="tab-panel">
+            <p class="helper-tip">💡 Tip: You can also click any text directly inside the preview to edit it!</p>
+
+            <div class="control-group">
+              <label for="input-brand" class="control-label">Website / Brand Name</label>
+              <input type="text" id="input-brand" class="control-input">
+            </div>
+
+            <div class="control-group">
+              <label for="input-badge" class="control-label">Top Highlight Tag</label>
+              <input type="text" id="input-badge" class="control-input">
+            </div>
+
+            <div class="control-group">
+              <label for="input-headline" class="control-label">Main Headline</label>
+              <textarea id="input-headline" rows="2" class="control-input"></textarea>
+            </div>
+
+            <div class="control-group">
+              <label for="input-subheadline" class="control-label">Short Description</label>
+              <textarea id="input-subheadline" rows="3" class="control-input"></textarea>
+            </div>
+
+            <div class="control-group">
+              <label for="input-cta" class="control-label">Main Button Text</label>
+              <input type="text" id="input-cta" class="control-input">
+            </div>
+
+            <div class="control-group">
+              <label for="input-about-title" class="control-label">About Section Title</label>
+              <input type="text" id="input-about-title" class="control-input">
+            </div>
+
+            <div class="control-group">
+              <label for="input-about-text" class="control-label">About Story</label>
+              <textarea id="input-about-text" rows="3" class="control-input"></textarea>
+            </div>
+          </div>
+
+          <!-- SECTIONS TAB -->
+          <div id="tab-sections" class="tab-panel">
+            <p class="helper-tip">Turn parts of your website on or off with one click:</p>
+
+            <label class="toggle-row">
+              <span>🧭 Navigation Menu</span>
+              <input type="checkbox" id="toggle-nav" checked>
+            </label>
+            <label class="toggle-row">
+              <span>🌟 Main Welcome Banner</span>
+              <input type="checkbox" id="toggle-hero" checked>
+            </label>
+            <label class="toggle-row">
+              <span>⚡ Features / Highlights</span>
+              <input type="checkbox" id="toggle-features" checked>
+            </label>
+            <label class="toggle-row">
+              <span>📖 About Us Story</span>
+              <input type="checkbox" id="toggle-about" checked>
+            </label>
+            <label class="toggle-row">
+              <span>💬 Customer Reviews</span>
+              <input type="checkbox" id="toggle-testimonials" checked>
+            </label>
+            <label class="toggle-row">
+              <span>📩 Contact Form</span>
+              <input type="checkbox" id="toggle-contact" checked>
+            </label>
+            <label class="toggle-row">
+              <span>🔻 Bottom Footer</span>
+              <input type="checkbox" id="toggle-footer" checked>
+            </label>
+
+            <div class="divider"></div>
+            <button type="button" id="btn-reset" class="btn btn-ghost full-width">
+              ↺ Reset to Default Template
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Live Website Preview Area -->
+      <section class="preview-stage" aria-label="Live Website Preview">
+        <div class="preview-toolbar">
+          <div class="browser-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="preview-status" id="preview-status">
+            Click any text in the preview below to edit it directly
+          </div>
+          <div class="ai-mode-pill" id="ai-mode-pill">Built-in Smart AI</div>
+        </div>
+
+        <div class="preview-frame-wrapper desktop" id="preview-wrapper">
+          <iframe
+            id="preview-frame"
+            title="Generated Website Preview"
+            sandbox="allow-scripts allow-forms"
+          ></iframe>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- View Code Modal -->
+  <div id="code-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="code-modal-title">
+    <div class="modal-card modal-large">
+      <div class="modal-header">
+        <div>
+          <h2 id="code-modal-title">Your Website HTML Code</h2>
+          <p class="modal-sub">Everything is packaged in one simple file — copy it or download it.</p>
+        </div>
+        <button type="button" class="btn-close" data-close-modal="code-modal" aria-label="Close">✕</button>
+      </div>
+      <pre id="code-output" class="code-box"></pre>
+      <div class="modal-footer">
+        <button type="button" id="btn-copy-code" class="btn btn-secondary">📋 Copy Code</button>
+        <button type="button" id="btn-modal-download" class="btn btn-primary">⬇ Download HTML File</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pro Tools Modal -->
+  <div id="pro-tools-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pro-tools-title">
+    <div class="modal-card modal-large">
+      <div class="modal-header"><div><h2 id="pro-tools-title">SiteCraft Pro Tools</h2><p class="modal-sub">Project controls, SEO metadata, media and reusable sections.</p></div><button type="button" class="btn-close" data-close-modal="pro-tools-modal" aria-label="Close">✕</button></div>
+      <div class="pro-tools-grid">
+        <section class="pro-card"><h3>Project</h3><p>Save an editable project backup or restore a previous one.</p><div class="pro-actions"><button type="button" id="btn-export-project" class="btn btn-secondary">Export project JSON</button><label class="btn btn-secondary file-label">Import project<input id="project-import" type="file" accept=".json,application/json" hidden></label></div></section>
+        <section class="pro-card"><h3>SEO &amp; sharing</h3><label class="control-label" for="seo-title">Page title</label><input type="text" id="seo-title" class="control-input" maxlength="60" placeholder="Your brand | What you do"><label class="control-label" for="seo-description">Meta description</label><textarea id="seo-description" class="control-input" rows="3" maxlength="160" placeholder="A clear summary for search results (max 160 characters)"></textarea><button type="button" id="btn-save-seo" class="btn btn-primary">Apply SEO metadata</button></section>
+        <section class="pro-card"><h3>Hero image</h3><p>Upload a local image for the hero visual. The image is embedded in the exported HTML.</p><label class="btn btn-secondary file-label">Choose image<input id="hero-image-upload" type="file" accept="image/png,image/jpeg,image/webp" hidden></label><button type="button" id="btn-remove-hero-image" class="btn btn-ghost">Remove image</button><small id="hero-image-status">No hero image selected</small></section>
+        <section class="pro-card"><h3>Section library</h3><p>Add business-ready sections to the generated website.</p><div class="section-library"><button type="button" data-add-section="pricing" class="library-item">＋ Pricing</button><button type="button" data-add-section="faq" class="library-item">＋ FAQ</button><button type="button" data-add-section="gallery" class="library-item">＋ Gallery</button><button type="button" data-add-section="team" class="library-item">＋ Team</button><button type="button" data-add-section="stats" class="library-item">＋ Statistics</button><button type="button" data-add-section="menu" class="library-item">＋ Menu highlights</button></div><div id="extra-sections-list" class="extra-sections-list"></div></section>
+        <section class="pro-card"><h3>AI generation</h3><p>Built-in generation works offline using industry blueprints. For real Gemini generation, run the optional local backend and set <code>GEMINI_API_KEY</code> in its environment file. The key is never stored in browser storage.</p><span class="status-chip">🔒 Server-side API key design</span></section>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary" data-close-modal="pro-tools-modal">Close</button></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
